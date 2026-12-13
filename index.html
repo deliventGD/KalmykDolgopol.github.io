@@ -4,205 +4,343 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Время в игре и оценка: исследование</title>
-<meta name="claude:search" content="Интерактивный сайт-исследование о том, влияет ли время в игре на оценку игроков. Пять связанных графиков по опросу из 55 человек и отзывам Steam: гистограмма, диаграмма рассеяния, ящик с усами, доля оценок 9–10, сравнение с рекомендациями в Steam. Нажатие на точку подсвечивает её на всех графиках. Лавандово-фиолетовый неоморфный стиль.">
+<meta name="claude:search" content="Интерактивный сайт-исследование о том, влияет ли время в игре на оценку игроков. Связанные графики по опросу игроков и отзывам Steam: гистограмма, диаграмма рассеяния, ящик с усами, столбчатая диаграмма, гантельная диаграмма. Фильтр по категориям, таблица выбросов и описательные статистики. Лавандово-фиолетовый неоморфный стиль.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Oswald:wght@700&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#58528f;--plate:#7a74c6;--panel:#dbd7fc;--ink:#26215a;--deep:#2d2766;--pink:#ff4f8b;--coin:#ffc94a;--lo:#8479e6;--soft:#eeecff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--soft);font:500 16px/1.55 Montserrat,system-ui,sans-serif}
-main{max-width:1120px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:26px}
-h1,h2,p{margin:0}
-.plate{background:var(--plate);border-radius:52px 52px 52px 90px;padding:32px;box-shadow:0 24px 38px -10px rgba(22,16,68,.6),inset 0 2px 1px rgba(255,255,255,.25),inset 0 -6px 14px rgba(40,30,120,.25)}
-.panel{background:var(--panel);color:var(--ink);border-radius:34px;padding:22px;box-shadow:inset 0 0 0 8px var(--panel),inset 0 0 0 9.5px rgba(122,116,198,.4),0 10px 20px -8px rgba(22,16,68,.5)}
-.pill{display:inline-flex;align-items:center;gap:10px;border:2px solid rgba(38,33,90,.55);background:#cfc9fa;color:var(--ink);border-radius:999px;padding:9px 20px;font:700 14px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 10px -4px rgba(22,16,68,.5)}
-.pill:hover{background:#e6e3ff}
+body{margin:0;background:var(--bg);color:var(--soft);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:1320px;margin:0 auto;padding:16px 14px 48px;display:grid;gap:24px;min-width:0}
+main>*{min-width:0}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.plate{background:var(--plate);border-radius:48px 48px 48px 80px;padding:30px;box-shadow:0 24px 38px -10px rgba(22,16,68,.6),inset 0 2px 1px rgba(255,255,255,.25),inset 0 -6px 14px rgba(40,30,120,.25);scroll-margin-top:96px}
+.panel{background:var(--panel);color:var(--ink);border-radius:30px;padding:20px;box-shadow:inset 0 0 0 7px var(--panel),inset 0 0 0 8.5px rgba(122,116,198,.4),0 10px 20px -8px rgba(22,16,68,.5);min-width:0}
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(38,33,90,.55);background:#cfc9fa;color:var(--ink);border-radius:999px;padding:8px 16px;font:700 13.5px/1.2 Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 10px -4px rgba(22,16,68,.5);text-decoration:none}
+.pill:hover,.pill.on{background:#fff}
+.pill.on{border-color:var(--pink)}
 :focus-visible{outline:3px solid var(--coin);outline-offset:3px}
-.search{display:flex;align-items:center;gap:14px;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 24px;margin-bottom:26px;color:#e3e0ff;font-size:17px;background:rgba(60,52,150,.35)}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
-.cap{font:600 12px Montserrat,sans-serif;letter-spacing:.42em;color:#d7d3ff;text-transform:uppercase}
-.ttl{position:relative;padding:8px 0 14px}
-.big{display:block;font:700 clamp(5.4rem,15vw,10.5rem)/.82 Oswald,Impact,sans-serif;background:linear-gradient(180deg,#1b1650 5%,#8a80f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px rgba(214,209,255,.55);margin:8px 0}
-.scr{position:absolute;left:16%;top:46%;font:400 clamp(2.6rem,7vw,4.6rem)/1 'Marck Script',cursive;color:#f1efff;transform:rotate(-7deg);text-shadow:0 3px 0 #2d2766,0 8px 14px rgba(20,14,70,.6)}
-.hyp{background:var(--deep);border:2px solid #8f88f0;border-radius:34px 34px 34px 80px;padding:26px 28px;position:relative;box-shadow:0 14px 24px -8px rgba(15,10,60,.7)}
-.hyp h2{font:700 1.35rem Montserrat,sans-serif;margin-bottom:10px;color:#e9e6ff}
-.hyp p{color:#d8d4fa;font-size:15.5px;max-width:34ch}
-.pad{position:absolute;right:-22px;top:-58px;width:150px;filter:drop-shadow(0 14px 12px rgba(10,6,50,.55));transform:rotate(9deg)}
-.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.nav a{width:62px;height:62px;border-radius:20px;background:#d2cdfb;border:2px solid #4a4390;display:grid;place-items:center;box-shadow:0 8px 12px -4px rgba(15,10,60,.6),inset 0 2px 0 #fff}
-.nav a:hover{background:#fff}
+.search{display:flex;align-items:center;gap:12px;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:11px 20px;margin-bottom:24px;color:#e8e5ff;font-size:16px;background:rgba(60,52,150,.35)}
+.search svg{flex:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.cap{font:600 11.5px/1.5 Montserrat,sans-serif;letter-spacing:.34em;color:#d7d3ff;text-transform:uppercase}
+.ttl{position:relative;padding:4px 0 8px}
+.big{display:block;font:700 clamp(4.6rem,13vw,9.6rem)/.9 Oswald,Impact,sans-serif;background:linear-gradient(180deg,#1b1650 5%,#8a80f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px rgba(214,209,255,.55);margin:6px 0 0}
+.scr{display:block;font:400 clamp(2.2rem,6vw,4rem)/1 'Marck Script',cursive;color:#f1efff;transform:rotate(-5deg);transform-origin:left;text-shadow:0 3px 0 #2d2766,0 8px 14px rgba(20,14,70,.6);margin:-.55em 0 14px .6em;position:relative}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.nav a{width:92px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:600 12px/1.25 Montserrat,sans-serif;color:#eeecff}
+.nav i{width:62px;height:62px;border-radius:20px;background:#d2cdfb;border:2px solid #4a4390;display:grid;place-items:center;box-shadow:0 8px 12px -4px rgba(15,10,60,.6),inset 0 2px 0 #fff}
+.nav a:hover i{background:#fff}
 .nav svg{width:34px;height:34px}
-.hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}
-.hud div{background:rgba(45,39,102,.55);border:1.5px solid rgba(255,255,255,.35);border-radius:22px;padding:12px 16px}
-.hud b{display:block;font:700 1.9rem/1.1 Oswald,sans-serif;color:var(--coin);letter-spacing:.02em}
-.hud span{font-size:12.5px;color:#d9d6ff}
-#ins{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20;background:var(--deep);border:2px solid var(--pink);border-radius:26px;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 14px 26px -8px rgba(10,6,50,.75)}
-#ins .b{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;align-items:center}
+.hyp{background:var(--deep);border:2px solid #8f88f0;border-radius:32px 32px 32px 70px;padding:22px 24px;box-shadow:0 14px 24px -8px rgba(15,10,60,.7)}
+.hyp .top{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hyp h2{font:700 1.3rem Montserrat,sans-serif;color:#e9e6ff}
+.hyp p{color:#d8d4fa;font-size:15px}
+.hyp svg{width:96px;flex:none;filter:drop-shadow(0 8px 8px rgba(10,6,50,.55));transform:rotate(8deg)}
+.src{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.hud div{background:rgba(45,39,102,.55);border:1.5px solid rgba(255,255,255,.35);border-radius:20px;padding:10px 14px;cursor:help}
+.hud b{display:block;font:700 1.7rem/1.1 Oswald,sans-serif;color:var(--coin);letter-spacing:.02em}
+.hud span{font-size:12.5px;color:#d9d6ff;line-height:1.35;display:block}
+#ins{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:20;background:var(--deep);border:2px solid var(--pink);border-radius:24px;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 14px 26px -8px rgba(10,6,50,.75)}
+#ins .b{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13.5px;line-height:1.4;align-items:center;min-width:0}
 #ins b{color:var(--coin)}
-#ins span{color:#e6e3ff}
-.sec h2{font:700 1.7rem/1.2 Montserrat,sans-serif;margin-bottom:6px}
-.sec .lead{max-width:62ch;margin-bottom:18px;color:#ebe8ff}
-.sec .panel .note{font-size:13.5px;margin-top:10px;max-width:70ch;color:#3f3a82}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.wrap{overflow-x:auto}
-svg.ch{display:block;width:100%;min-width:560px;height:auto}
-svg text{font-family:Montserrat,sans-serif;fill:var(--ink)}
+.sec h2{font:700 1.55rem/1.2 Montserrat,sans-serif;margin-bottom:6px}
+.lead{max-width:70ch;margin-bottom:16px;color:#ebe8ff}
+.note{font-size:13.5px;margin-top:10px;max-width:70ch;color:#3f3a82}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ch-h{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ch-h h3{font:700 1.08rem/1.25 Montserrat,sans-serif}
+.badge{font:700 11.5px/1 Montserrat,sans-serif;background:var(--deep);color:#fff;border-radius:999px;padding:6px 11px;cursor:help;white-space:nowrap}
+.panel>p{font-size:13.5px;line-height:1.45;margin-bottom:8px;color:#34306f}
+.row{display:flex;justify-content:flex-end;margin-bottom:6px}
+svg.ch{display:block;width:100%;height:auto}
+svg text{font-family:Montserrat,system-ui,sans-serif;fill:var(--ink)}
 .g{stroke:rgba(38,33,90,.17);stroke-width:1}
-.tk{font-size:11.5px;font-weight:600}
-.ax{font-size:12px;font-weight:700}
+.tk{font-size:11px;font-weight:600}
+.ax{font-size:11.5px;font-weight:700}
 .dl{font-size:12.5px;font-weight:700}
 .pl text{fill:#fff;font-size:11px;font-weight:600}
-.lg text{font-size:11.5px;font-weight:600}
+.lgd text{font-size:11.5px;font-weight:600}
 [data-k]{cursor:pointer}
-[data-k]>*{transition:opacity .15s}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.end p{max-width:68ch;margin-top:10px}
-footer{text-align:center;padding:10px;letter-spacing:.4em;font:600 12px Montserrat,sans-serif;color:#cfcbf5;text-transform:uppercase}
-@media (max-width:860px){.hero,.two{grid-template-columns:1fr}.pad{right:6px;top:-70px}.plate{padding:22px 16px;border-radius:40px}#ins{border-radius:20px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-k]>*{transition:none}}
+[data-k]:hover>*{filter:brightness(1.1)}
+[data-tip]{cursor:help}
+[data-k][data-tip]{cursor:pointer}
+#tip{position:fixed;z-index:100;display:none;max-width:min(280px,calc(100vw - 16px));background:var(--deep);color:#fff;border:1.5px solid var(--coin);border-radius:12px;padding:8px 12px;font:600 12.5px/1.4 Montserrat,sans-serif;pointer-events:none;box-shadow:0 10px 20px rgba(10,6,50,.5)}
+.tbw{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink)}
+.tb th,.tb td{padding:8px 10px;text-align:left;border-bottom:1px solid rgba(38,33,90,.18);vertical-align:top}
+.tb thead th{font-weight:700;font-size:12.5px;color:#3f3a82}
+.tb td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tb tr[data-c],.tb tr[data-k]{cursor:pointer}
+.tb tr[data-c]:hover,.tb tr[data-k]:hover{background:rgba(132,121,230,.2)}
+.tb tr.on{background:rgba(255,79,139,.2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.ul{margin:0;padding-left:1.1em;font-size:14px;line-height:1.5;color:#34306f}
+.ul li{margin-bottom:6px}
+.report-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.report-tables>section{min-width:0}
+.report-tables h2{margin-bottom:14px}
+.table-note{margin-top:12px;font-size:13px}
+@media (max-width:900px){.report-tables{grid-template-columns:1fr}}
+.end p{max-width:72ch;margin-top:10px}
+footer{text-align:center;padding:6px;letter-spacing:.3em;font:600 11.5px/1.6 Montserrat,sans-serif;color:#cfcbf5;text-transform:uppercase}
+@media (max-width:1099px){.dash,.two{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+@media (max-width:640px){
+ main{padding:10px 10px 36px;gap:18px}
+ .plate{padding:20px 14px;border-radius:34px 34px 34px 50px}
+ .panel{padding:14px 12px;border-radius:24px;box-shadow:inset 0 0 0 5px var(--panel),inset 0 0 0 6.5px rgba(122,116,198,.4),0 8px 16px -8px rgba(22,16,68,.5)}
+ .search{font-size:14.5px;padding:10px 16px}
+ .cap{letter-spacing:.2em;font-size:10.5px}
+ .nav a{width:84px}
+ .sec h2{font-size:1.3rem}
+ #ins{border-radius:18px;padding:8px 12px;font-size:12.5px}
+ .tb thead{display:none}
+ .tb,.tb tbody,.tb tr,.tb td{display:block;width:100%}
+ .tb tr{padding:8px 4px;border-bottom:1px solid rgba(38,33,90,.18)}
+ .tb td{border:0;padding:2px 6px;text-align:left!important;white-space:normal!important}
+ .tb td::before{content:attr(data-l) ": ";font-weight:700;color:#3f3a82}
+ .tb td:first-child::before{content:""}
+ .tb td:first-child{font-weight:700}
+ footer{letter-spacing:.14em}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <main>
-<header class="plate">
- <div class="search"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f2f0ff" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>Влияет ли время в игре на её оценку?</div>
+<header class="plate" id="top">
+ <div class="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f2f0ff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Влияет ли время в игре на её оценку?</span></div>
  <div class="hero">
   <div class="ttl">
    <div class="cap">Исследование · Гейм-дизайн</div>
    <h1 aria-label="Время в игре"><span class="big" aria-hidden="true">ВРЕМЯ</span><span class="scr" aria-hidden="true">в игре</span></h1>
    <div class="cap">Опрос × Steam Reviews</div>
-   <div class="nav" aria-label="Переход к графикам">
-    <a href="#c1" title="Гистограмма" aria-label="Гистограмма"><svg viewBox="0 0 34 34" fill="#3a3380"><rect x="3" y="8" width="7" height="23" rx="2"/><rect x="13" y="22" width="7" height="9" rx="2"/><rect x="23" y="26" width="7" height="5" rx="2"/></svg></a>
-    <a href="#c2" title="Диаграмма рассеяния" aria-label="Диаграмма рассеяния"><svg viewBox="0 0 34 34" fill="#3a3380"><circle cx="8" cy="24" r="3.5"/><circle cx="15" cy="12" r="3.5"/><circle cx="23" cy="20" r="3.5"/><circle cx="28" cy="7" r="3.5"/></svg></a>
-    <a href="#c3" title="Ящик с усами" aria-label="Ящик с усами"><svg viewBox="0 0 34 34" fill="none" stroke="#3a3380" stroke-width="3"><rect x="9" y="11" width="16" height="12" rx="2"/><path d="M17 4v7M17 23v7M9 17h16"/></svg></a>
-    <a href="#c4" title="Доля оценок 9–10" aria-label="Доля оценок 9–10"><svg viewBox="0 0 34 34" fill="#3a3380"><rect x="5" y="16" width="9" height="15" rx="2"/><rect x="20" y="6" width="9" height="25" rx="2"/></svg></a>
-    <a href="#c5" title="Опрос и Steam" aria-label="Опрос и Steam"><svg viewBox="0 0 34 34" fill="#3a3380" stroke="#3a3380" stroke-width="3"><circle cx="7" cy="12" r="3.5"/><circle cx="27" cy="12" r="3.5" fill="#ffc94a"/><path d="M10 12h14M7 24h6" /><circle cx="20" cy="24" r="3.5" fill="#ffc94a"/></svg></a>
-   </div>
+   <nav class="nav" aria-label="Графики на странице">
+    <a href="#dash" data-tip="Гистограмма: показывает, как распределено игровое время – сколько ответов попало в каждый интервал по 250 ч."><i><svg viewBox="0 0 34 34" fill="#3a3380" aria-hidden="true"><rect x="3" y="8" width="7" height="23" rx="2"/><rect x="13" y="22" width="7" height="9" rx="2"/><rect x="23" y="26" width="7" height="5" rx="2"/></svg></i>Гистограмма</a>
+    <a href="#dash" data-tip="Диаграмма рассеяния: каждая точка – один ответ; по осям часы и оценка. Показывает, есть ли связь между ними."><i><svg viewBox="0 0 34 34" fill="#3a3380" aria-hidden="true"><circle cx="8" cy="24" r="3.5"/><circle cx="15" cy="12" r="3.5"/><circle cx="23" cy="20" r="3.5"/><circle cx="28" cy="7" r="3.5"/></svg></i>Диаграмма рассеяния</a>
+    <a href="#dash" data-tip="Ящик с усами: медиана, квартили и выбросы оценок в двух группах по игровому времени."><i><svg viewBox="0 0 34 34" fill="none" stroke="#3a3380" stroke-width="3" aria-hidden="true"><rect x="9" y="11" width="16" height="12" rx="2"/><path d="M17 4v7M17 23v7M9 17h16"/></svg></i>Ящик с усами</a>
+    <a href="#dash" data-tip="Столбчатая диаграмма: сравнивает доли оценок 9–10 в двух группах по игровому времени."><i><svg viewBox="0 0 34 34" fill="#3a3380" aria-hidden="true"><rect x="5" y="16" width="9" height="15" rx="2"/><rect x="20" y="6" width="9" height="25" rx="2"/></svg></i>Столбчатая диаграмма</a>
+    <a href="#cmp" data-tip="Гантельная диаграмма: для каждой игры соединяет две точки – долю рекомендаций в опросе и долю положительных отзывов в Steam."><i><svg viewBox="0 0 34 34" fill="#3a3380" stroke="#3a3380" stroke-width="3" aria-hidden="true"><circle cx="7" cy="12" r="3.5"/><circle cx="27" cy="12" r="3.5" fill="#ffc94a"/><path d="M10 12h14M10 24h8"/><circle cx="7" cy="24" r="3.5"/><circle cx="21" cy="24" r="3.5" fill="#ffc94a"/></svg></i>Гантельная диаграмма</a>
+   </nav>
   </div>
   <div class="hyp">
-   <svg class="pad" viewBox="0 0 220 150" aria-hidden="true"><defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaff"/><stop offset="1" stop-color="#a7a3c8"/></linearGradient></defs><path d="M62 24h96c24 0 36 16 44 50l10 42c4 20-6 32-22 32-12 0-20-6-28-16l-8-10H76l-8 10c-8 10-16 16-28 16-16 0-26-12-22-32l10-42c8-34 20-50 44-50z" fill="url(#gp)" stroke="#8883b0" stroke-width="2"/><path d="M50 56h12v14h14v12H62v14H50V82H36V70h14z" fill="#4a4678"/><circle cx="160" cy="54" r="9" fill="#4a4678"/><circle cx="180" cy="72" r="9" fill="#ffc94a"/><circle cx="140" cy="72" r="9" fill="#4a4678"/><circle cx="160" cy="90" r="9" fill="#ff4f8b"/><circle cx="90" cy="100" r="11" fill="#cfcbe6" stroke="#8883b0" stroke-width="2"/><circle cx="130" cy="100" r="11" fill="#cfcbe6" stroke="#8883b0" stroke-width="2"/></svg>
-   <h2>Гипотеза</h2>
-   <p>Игроки, которые проводят в игре больше времени, чаще ставят ей высокие оценки. Проверяем на опросе из 55 игроков и на отзывах Steam из датасета Kaggle.</p>
+   <div class="top"><h2>Гипотеза</h2>
+    <svg viewBox="0 0 220 150" aria-hidden="true"><defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaff"/><stop offset="1" stop-color="#a7a3c8"/></linearGradient></defs><path d="M62 24h96c24 0 36 16 44 50l10 42c4 20-6 32-22 32-12 0-20-6-28-16l-8-10H76l-8 10c-8 10-16 16-28 16-16 0-26-12-22-32l10-42c8-34 20-50 44-50z" fill="url(#gp)" stroke="#8883b0" stroke-width="2"/><path d="M50 56h12v14h14v12H62v14H50V82H36V70h14z" fill="#4a4678"/><circle cx="160" cy="54" r="9" fill="#4a4678"/><circle cx="180" cy="72" r="9" fill="#ffc94a"/><circle cx="140" cy="72" r="9" fill="#4a4678"/><circle cx="160" cy="90" r="9" fill="#ff4f8b"/><circle cx="90" cy="100" r="11" fill="#cfcbe6" stroke="#8883b0" stroke-width="2"/><circle cx="130" cy="100" r="11" fill="#cfcbe6" stroke="#8883b0" stroke-width="2"/></svg></div>
+   <p>Игроки, которые проводят в игре больше времени, чаще ставят ей высокие оценки. Проверяем на собственном опросе игроков и на отзывах Steam из датасета Kaggle.</p>
+   <div class="src">
+    <a class="pill" href="https://docs.google.com/spreadsheets/d/13H8JjKRV-h0yhiAss-HTIM4Oa3YI08pM8Wtgi1dgbPg/edit?usp=sharing" target="_blank" rel="noopener noreferrer" data-tip="Наш опрос: ответы игроков в Google Таблице (открывается в новой вкладке).">Наш опрос</a>
+    <a class="pill" href="https://www.kaggle.com/datasets/kieranpoc/steam-reviews?resource=download" target="_blank" rel="noopener noreferrer" data-tip="Внешний датасет для сравнения: «100 Million+ Steam Reviews» на Kaggle (открывается в новой вкладке).">Датасет Steam (Kaggle)</a>
+   </div>
   </div>
  </div>
  <div class="hud" id="hud"></div>
 </header>
 
-<div id="ins" aria-live="polite"><div class="b"></div><button class="pill" id="clr" hidden>Сбросить выбор</button></div>
+<div id="ins" aria-live="polite"><div class="b"></div><button class="pill" id="clr" hidden>Сбросить</button></div>
 
-<section class="plate sec" id="c1s">
- <h2>Где сосредоточено игровое время</h2>
- <p class="lead">У 42 из 55 участников время попало в первый интервал: от 2 до 252 ч. Среднее (548 ч) тянут вверх несколько человек с тысячами часов, поэтому типичное время лучше показывает медиана — 80 ч.</p>
- <div class="panel"><div class="wrap"><svg class="ch" id="c1" viewBox="0 0 640 360" role="img" aria-label="Гистограмма суммарного игрового времени"></svg></div></div>
+<section class="plate sec" id="cats">
+ <h2>Категории ответов: частоты, доли и фильтр</h2>
+ <p class="lead">Нажмите на строку – на интерактивных графиках подсветятся ответы этой категории. Повторное нажатие снимает фильтр.</p>
+ <div class="panel"><div class="tabs" id="tabs"></div><div class="tbw" id="cattb"></div></div>
 </section>
 
-<section class="plate sec" id="c2s">
- <h2>Растёт ли оценка вместе с часами</h2>
- <p class="lead">Последовательного роста не видно: 10 баллов ставили и после 7 ч, и после 1500 ч. Среди тех, кто играл больше 5000 ч, оценки тоже разные — от 1 до 8. По часам оценку отдельного игрока не угадать.</p>
- <div class="panel"><div class="row"><span class="lg" style="font-size:13px;font-weight:600">Каждая точка — один участник опроса</span><button class="pill" id="lg">Шкала времени: логарифмическая</button></div><div class="wrap"><svg class="ch" id="c2" viewBox="0 0 640 360" role="img" aria-label="Диаграмма рассеяния: игровое время и оценка"></svg></div></div>
-</section>
-
-<section class="plate sec" id="c3s">
- <div class="two">
-  <div><h2>Оценки в двух группах</h2><p class="lead">Медиана у тех, кто играл до 80 ч включительно, — 8, у остальных — 9. Центральные половины оценок (6–9 и 7–10) пересекаются.</p>
-   <div class="panel"><div class="wrap"><svg class="ch" id="c3" viewBox="0 0 640 360" role="img" aria-label="Ящик с усами: оценки по группам времени"></svg></div></div></div>
-  <div id="c4s"><h2>Доля оценок 9–10</h2><p class="lead">Среди игравших больше 80 ч высокие оценки ставили чаще: 56,0 % против 33,3 %. Разница — 22,7 процентного пункта.</p>
-   <div class="panel"><div class="wrap"><svg class="ch" id="c4" viewBox="0 0 640 360" role="img" aria-label="Доля оценок 9–10 по группам времени"></svg></div>
-   <p class="note">Это различие между группами. Направление связи опрос не показывает: можно выше оценивать игру после долгой игры, а можно долго играть в то, что уже нравится.</p></div></div>
+<section class="plate sec" id="dash">
+ <h2>Панель связанных графиков</h2>
+ <p class="lead">Нажмите на точку, столбец или строку таблицы, чтобы подсветить связанные ответы на графиках.</p>
+ <div class="dash">
+  <div class="panel"><div class="ch-h"><span class="badge" data-tip="Гистограмма показывает форму распределения одной числовой величины: высота столбца – число ответов в интервале.">Гистограмма</span><h3>Где сосредоточено игровое время</h3></div>
+   <p>42 из 55 ответов в первом интервале (2–252 ч). Среднее тянут вверх немногие игроки с тысячами часов, поэтому типичное время показывает медиана – 80 ч.</p><svg class="ch" id="c1" role="img" aria-label="Гистограмма суммарного игрового времени"></svg></div>
+  <div class="panel"><div class="ch-h"><span class="badge" data-tip="Диаграмма рассеяния показывает связь двух числовых величин: каждая точка – один ответ.">Диаграмма рассеяния</span><h3>Растёт ли оценка вместе с часами</h3></div>
+   <p>Последовательного роста нет: 10 баллов ставили и после 7 ч, и после 1500 ч; у игравших больше 5000 ч оценки от 1 до 8.</p>
+   <svg class="ch" id="c2" role="group" aria-label="Диаграмма рассеяния: игровое время и оценка игры"></svg></div>
+  <div class="panel"><div class="ch-h"><span class="badge" data-tip="Ящик с усами: ящик – центральные 50 % оценок (Q1–Q3), линия внутри – медиана, усы – обычный размах, обведённые точки – выбросы.">Ящик с усами</span><h3>Оценки до и после 80 ч</h3></div>
+   <p>Медиана 8 против 9, но центральные половины оценок (6–9 и 7–10) пересекаются. Обведённая точка – выброс.</p><svg class="ch" id="c3" role="img" aria-label="Ящик с усами: оценки по группам времени"></svg></div>
+  <div class="panel"><div class="ch-h"><span class="badge" data-tip="Столбчатая диаграмма сравнивает величины по категориям: длина столбца – доля оценок 9–10 в группе.">Столбчатая диаграмма</span><h3>Доля оценок 9–10</h3></div>
+   <p>56,0 % против 33,3 %: разница 22,7 п. п. Это различие групп, а не доказательство причины.</p><svg class="ch" id="c4" role="img" aria-label="Доля оценок 9–10 по группам времени"></svg></div>
  </div>
 </section>
 
-<section class="plate sec" id="c5s">
+<section class="plate sec" id="cmp">
  <h2>Опрос и Steam: совпадают ли рекомендации</h2>
  <p class="lead">В опросе рекомендуют 45 из 55 (81,8 %), в Steam положительны 84,4 % отзывов. По 21 общей игре совпадение зависит от игры: Counter-Strike 2 и Hogwarts Legacy в опросе не рекомендовал никто, а в Steam у них 85 % и 93 %.</p>
- <div class="panel"><div class="wrap"><svg class="ch" id="c5" viewBox="0 0 640 600" role="img" aria-label="Сравнение доли рекомендаций в опросе и положительных отзывов в Steam по 21 игре"></svg></div>
- <p class="note">В опросе по каждой игре всего 1–3 ответа, поэтому 0 % или 100 % там — это один-два человека, а не вся аудитория.</p></div>
+ <div class="panel"><div class="ch-h"><span class="badge" data-tip="Гантельная диаграмма: две точки на одной линии показывают разрыв между двумя значениями для каждой игры.">Гантельная диаграмма</span><h3>Рекомендуют в опросе и положительные отзывы в Steam</h3></div><svg class="ch" id="c5" role="img" aria-label="Сравнение доли рекомендаций в опросе и положительных отзывов в Steam по 21 игре"></svg>
+ <p class="note">В опросе по каждой игре всего 1–3 ответа, поэтому 0 % или 100 % там – это один-два человека, а не вся аудитория.</p></div>
 </section>
+
+<div class="report-tables">
+ <section class="plate sec" id="out">
+  <h2>Выбросы</h2>
+  <div class="panel"><div class="ch-h"><h3>Игровое время: выбросы по правилу 1,5·IQR</h3></div><div class="tbw" id="outtb"></div><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="pill" id="outall" data-tip="Подсветить всех игроков-выбросов на интерактивных графиках сразу.">Выделить всех</button></div></div>
+ </section>
+ <section class="plate sec" id="stats">
+  <h2>Описательные статистики</h2>
+  <div class="panel"><div class="tbw" id="sttb"></div></div>
+ <p class="table-note">Считали по ответам опроса в Excel. Единицы: время – часы, оценка – баллы из 10.</p>
+ </section>
+</div>
 
 <section class="plate sec end">
  <h2>Итог</h2>
- <p>Опрос поддерживает гипотезу: игравшие дольше 80 ч чаще ставили 9–10 баллов (56,0 % против 33,3 %). При этом на диаграмме рассеяния оценка не растёт вместе с часами. Связь видна при сравнении двух групп в нашей выборке из 55 человек, но не доказывает, что время влияет на оценку.</p>
+ <p>Опрос поддерживает гипотезу: игравшие дольше 80 ч чаще ставили 9–10 баллов (56,0 % против 33,3 %). При этом на диаграмме рассеяния оценка не растёт вместе с часами. Связь видна при сравнении двух групп в нашей выборке, но не доказывает, что время влияет на оценку: игроки могли дольше играть в то, что им уже нравилось.</p>
+ <div class="src"><a class="pill" href="https://docs.google.com/spreadsheets/d/13H8JjKRV-h0yhiAss-HTIM4Oa3YI08pM8Wtgi1dgbPg/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Наш опрос (Google Таблица)</a><a class="pill" href="https://www.kaggle.com/datasets/kieranpoc/steam-reviews?resource=download" target="_blank" rel="noopener noreferrer">Датасет Steam Reviews (Kaggle)</a></div>
 </section>
 <footer>Создали: Долгополова × Калмыкова · НИУ ВШЭ</footer>
 </main>
+<div id="tip" role="tooltip"></div>
 <script>
-const D={"r":[["Big Walk",15,9,1,-1],["Risk of rain 2",220,10,1,15],["The Outlast Trials",184,10,1,1],["Dota 2",1566,7,1,-1],["Valor Mortis",30,8,1,-1],["Rob Run",1000,10,1,-1],["Counter-Strike 2",150,6,0,0],["The Outlast Trials",131,10,1,1],["Ultrakill",12,7,1,20],["Couch Planes",3,7,1,-1],["Dayz",658,10,1,11],["Graveyard Keeper",40,8,1,13],["Dota 2",6000,8,0,-1],["The Sims 4",72,6,1,6],["Мир Танков",1500,10,1,-1],["No Man’s Sky",70,8,1,14],["R6",1200,10,1,-1],["Dredge",7,10,1,12],["Hogwarts Legacy",20,4,0,4],["The Isle",20,3,0,19],["Stardew Valley",120,10,1,17],["Counter-Strike 2",600,5,0,0],["Baldur's Gate 3",52,8,1,2],["PEAK",60,8,1,-1],["Deadlock",40,9,1,-1],["Apex Legends",310,7,1,9],["Elden ring: Nightreign",157,9,1,-1],["Subnautica",80,10,1,18],["Marvel Rivals",200,4,0,-1],["Counter-Strike 2",2810,3,0,0],["Star Wars Galactic Racer",25,9,1,-1],["Dota 2",5413,1,1,-1],["Dota 2",5000,7,1,-1],["Муми-тролль: Тепло среди зимы",5,10,1,-1],["Hello Kitty Island Adventure",10,8,1,-1],["Baldur's Gate 3",35,6,1,2],["Elden ring",200,10,1,3],["Elden Ring",100,9,1,3],["Stalzone",700,6,1,5],["The Sims 4",150,9,1,6],["Hogwarts Legacy",20,5,0,4],["Mafia III: Definitive Edition",60,4,0,7],["Hogwarts Legacy",80,6,0,4],["Mirror’s Edge Catalyst",40,8,1,8],["Pikmin 4",125,9,1,-1],["Animal crossing: new horizons",75,9,1,-1],["Splatoon raiders",80,10,1,-1],["Pikmin 3 deluxe",115,10,1,-1],["Chicory: A Colorful Tale",8,5,1,10],["Super Mario odessey",2,4,1,-1],["Spiritfarer: Farewell Edition",25,10,1,16],["The legends of Zelda: breath of the wild",10,7,1,-1],["The Sims 4",500,7,1,6],["The Outlast Trials",20,8,1,1],["Subnautica",30,9,1,18]],"cmp":[["Counter-Strike 2",0,3,2561,3017],["The Outlast Trials",3,3,232,238],["Baldur's Gate 3",2,2,945,948],["Elden Ring",2,2,977,1016],["Hogwarts Legacy",0,3,413,442],["STALZONE",1,1,76,97],["The Sims 4",3,3,653,905],["Mafia III: Definitive Edition",0,1,62,198],["Mirror’s Edge Catalyst",1,1,82,102],["Apex Legends",1,1,594,719],["Chicory: A Colorful Tale",1,1,12,12],["DayZ",1,1,939,1440],["DREDGE",1,1,105,106],["Graveyard Keeper",1,1,144,197],["No Man’s Sky",1,1,1092,1277],["Risk of Rain 2",1,1,667,668],["Spiritfarer: Farewell Edition",1,1,308,310],["Stardew Valley",1,1,2236,2240],["Subnautica",2,2,1332,1333],["The Isle",0,1,157,255],["ULTRAKILL",1,1,414,415]],"st":{"n":55,"mean":548.3,"med":80,"rmed":8,"rec":45,"pos":0.8444025513307756,"tot":498093}};
-const $=s=>document.querySelector(s),TH=80,W=640,M={l:66,r:20,t:24,b:58};
-const C={lo:'#8479e6',hi:'#2d2766',pink:'#ff4f8b',coin:'#ffc94a'};
-const fmt=v=>String(v).replace('.',','),pc=v=>fmt((v*100).toFixed(1))+' %';
+const D={"r":[["Big Walk",15,9,1,-1,"От 1 до 6 месяцев","Не играл(а) в последний месяц"],["Risk of rain 2",220,10,1,15,"От 6 месяцев до 1 года","Несколько раз в месяц"],["The Outlast Trials",184,10,1,1,"От 6 месяцев до 1 года","Примерно раз в неделю"],["Dota 2",1566,7,1,-1,"От 1 до 3 лет","Несколько раз в неделю"],["Valor Mortis",30,8,1,-1,"Менее месяца","Несколько раз в неделю"],["Rob Run",1000,10,1,-1,"От 1 до 6 месяцев","Каждый день"],["Counter-Strike 2",150,6,0,0,"От 6 месяцев до 1 года","Примерно раз в неделю"],["The Outlast Trials",131,10,1,1,"От 6 месяцев до 1 года","Несколько раз в месяц"],["Ultrakill",12,7,1,20,"Менее месяца","Несколько раз в месяц"],["Couch Planes",3,7,1,-1,"Менее месяца","Несколько раз в неделю"],["Dayz",658,10,1,11,"От 1 до 3 лет","Несколько раз в неделю"],["Graveyard Keeper",40,8,1,13,"Менее месяца","Каждый день"],["Dota 2",6000,8,0,-1,"Более 3 лет","Несколько раз в неделю"],["The Sims 4",72,6,1,6,"Более 3 лет","Не играл(а) в последний месяц"],["Мир Танков",1500,10,1,-1,"Более 3 лет","Несколько раз в неделю"],["No Man’s Sky",70,8,1,14,"От 1 до 6 месяцев","Несколько раз в неделю"],["R6",1200,10,1,-1,"Более 3 лет","Несколько раз в неделю"],["Dredge",7,10,1,12,"От 1 до 6 месяцев","Несколько раз в месяц"],["Hogwarts Legacy",20,4,0,4,"От 6 месяцев до 1 года","Не играл(а) в последний месяц"],["The Isle",20,3,0,19,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Stardew Valley",120,10,1,17,"Более 3 лет","Не играл(а) в последний месяц"],["Counter-Strike 2",600,5,0,0,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Baldur's Gate 3",52,8,1,2,"От 1 до 3 лет","Не играл(а) в последний месяц"],["PEAK",60,8,1,-1,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Deadlock",40,9,1,-1,"От 1 до 6 месяцев","Несколько раз в неделю"],["Apex Legends",310,7,1,9,"От 1 до 3 лет","Несколько раз в неделю"],["Elden ring: Nightreign",157,9,1,-1,"От 1 до 3 лет","Примерно раз в неделю"],["Subnautica",80,10,1,18,"От 1 до 3 лет","Несколько раз в месяц"],["Marvel Rivals",200,4,0,-1,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Counter-Strike 2",2810,3,0,0,"Более 3 лет","Каждый день"],["Star Wars Galactic Racer",25,9,1,-1,"От 1 до 6 месяцев","Несколько раз в неделю"],["Dota 2",5413,1,1,-1,"Более 3 лет","Не играл(а) в последний месяц"],["Dota 2",5000,7,1,-1,"Более 3 лет","Несколько раз в неделю"],["Муми-тролль: Тепло среди зимы",5,10,1,-1,"От 1 до 6 месяцев","Несколько раз в месяц"],["Hello Kitty Island Adventure",10,8,1,-1,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Baldur's Gate 3",35,6,1,2,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Elden ring",200,10,1,3,"От 6 месяцев до 1 года","Примерно раз в неделю"],["Elden Ring",100,9,1,3,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Stalzone",700,6,1,5,"От 1 до 3 лет","Примерно раз в неделю"],["The Sims 4",150,9,1,6,"От 1 до 3 лет","Несколько раз в месяц"],["Hogwarts Legacy",20,5,0,4,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Mafia III: Definitive Edition",60,4,0,7,"От 1 до 6 месяцев","Несколько раз в неделю"],["Hogwarts Legacy",80,6,0,4,"От 1 до 6 месяцев","Не играл(а) в последний месяц"],["Mirror’s Edge Catalyst",40,8,1,8,"Менее месяца","Каждый день"],["Pikmin 4",125,9,1,-1,"От 1 до 3 лет","Несколько раз в неделю"],["Animal crossing: new horizons",75,9,1,-1,"От 1 до 3 лет","Несколько раз в месяц"],["Splatoon raiders",80,10,1,-1,"От 1 до 6 месяцев","Примерно раз в неделю"],["Pikmin 3 deluxe",115,10,1,-1,"От 6 месяцев до 1 года","Примерно раз в неделю"],["Chicory: A Colorful Tale",8,5,1,10,"От 1 до 6 месяцев","Несколько раз в месяц"],["Super Mario odessey",2,4,1,-1,"От 1 до 6 месяцев","Несколько раз в месяц"],["Spiritfarer: Farewell Edition",25,10,1,16,"От 1 до 6 месяцев","Несколько раз в месяц"],["The legends of Zelda: breath of the wild",10,7,1,-1,"От 6 месяцев до 1 года","Несколько раз в месяц"],["The Sims 4",500,7,1,6,"Более 3 лет","Не играл(а) в последний месяц"],["The Outlast Trials",20,8,1,1,"От 1 до 3 лет","Не играл(а) в последний месяц"],["Subnautica",30,9,1,18,"Более 3 лет","Не играл(а) в последний месяц"]],"cmp":[["Counter-Strike 2",0,3,2561,3017],["The Outlast Trials",3,3,232,238],["Baldur's Gate 3",2,2,945,948],["Elden Ring",2,2,977,1016],["Hogwarts Legacy",0,3,413,442],["STALZONE",1,1,76,97],["The Sims 4",3,3,653,905],["Mafia III: Definitive Edition",0,1,62,198],["Mirror’s Edge Catalyst",1,1,82,102],["Apex Legends",1,1,594,719],["Chicory: A Colorful Tale",1,1,12,12],["DayZ",1,1,939,1440],["DREDGE",1,1,105,106],["Graveyard Keeper",1,1,144,197],["No Man’s Sky",1,1,1092,1277],["Risk of Rain 2",1,1,667,668],["Spiritfarer: Farewell Edition",1,1,308,310],["Stardew Valley",1,1,2236,2240],["Subnautica",2,2,1332,1333],["The Isle",0,1,157,255],["ULTRAKILL",1,1,414,415]],"st":{"t":[548.27,80.0,20.0,2.0,6000.0,5998.0,1296.67,25.0,210.0,185.0],"r":[7.64,8.0,10.0,1.0,10.0,9.0,2.27,6.0,10.0,4.0],"rec":45,"pos":0.8444025513307756,"tot":498093}};
+const $=s=>document.querySelector(s),TH=80;
+const C={lo:'#8479e6',hi:'#2d2766',pink:'#ff4f8b',coin:'#ffc94a',bad:'#c0306a'};
+const fmt=(v,d)=>(d==null?String(v):(+v).toFixed(d)).replace('.',','),pc=v=>fmt((v*100).toFixed(1))+' %';
 const lin=(a,b,c,d)=>x=>c+(x-a)*(d-c)/(b-a);
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const tA=s=>`data-tip="${esc(s)}"`;
 const N=D.r.length,grp=i=>D.r[i][1]<=TH?0:1,GN=['До 80 ч включительно','Свыше 80 ч'];
-let sel=new Set(),selT='',logx=true,HB=[];
+const ALL=[...D.r.keys()];
+let sel=new Set(),selT='',HB=[],W=600,M={};
 const on=i=>sel.has(i),any=()=>sel.size>0;
+const cx2=document.createElement('canvas').getContext('2d');
+const tw=(s,sz=11,w=600)=>{cx2.font=`${w} ${sz}px Montserrat,system-ui,sans-serif`;return cx2.measureText(s).width*1.03};
+const cw=id=>Math.max(300,Math.floor($(id).getBoundingClientRect().width));
+const mg=(w,t,b)=>({l:w<520?50:64,r:w<520?12:20,t,b});
 const T=(x,y,s,c='tk',a='start',x2='')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}" ${x2}>${s}</text>`;
-const pill=(x,y,s,a='middle',col='#2d2766')=>{const w=s.length*6.2+18,x0=a=='middle'?x-w/2:a=='end'?x-w:x;return `<g class="pl"><rect x="${x0}" y="${y-12}" width="${w}" height="19" rx="9.5" fill="${col}"/><text x="${x0+w/2}" y="${y+1}" text-anchor="middle">${s}</text></g>`};
-function grid(H,y,yt,yl,xl,vx,vl){let s='';
- yt.forEach(t=>s+=`<line class="g" x1="${M.l}" x2="${W-M.r}" y1="${y(t)}" y2="${y(t)}"/>`+T(M.l-9,y(t)+4,t,'tk','end'));
- vx.forEach(([p,l])=>{if(vl)s+=`<line class="g" x1="${p}" x2="${p}" y1="${M.t}" y2="${H-M.b}"/>`;s+=T(p,H-M.b+17,l,'tk','middle')});
- return s+`<text class="ax" transform="rotate(-90)" x="${-(M.t+(H-M.t-M.b)/2)}" y="16" text-anchor="middle">${yl}</text>`+T(M.l+(W-M.l-M.r)/2,H-8,xl,'ax','middle')}
+const sortN=a=>[...a].sort((p,q)=>p-q);
 const Q=(a,p)=>{const k=(a.length-1)*p,f=Math.floor(k);return a[f]+(a[Math.min(f+1,a.length-1)]-a[f])*(k-f)};
-const hl=(b)=>b<8?`${b*250+2}–${b*250+252} ч`:'свыше 2000 ч';
+const hrs=sortN(D.r.map(r=>r[1])),Q1=Q(hrs,.25),Q3=Q(hrs,.75),IQ=Q3-Q1,FH=Q3+1.5*IQ,FL=Q1-1.5*IQ;
+const OUT=ALL.filter(i=>D.r[i][1]>FH).sort((a,b)=>D.r[b][1]-D.r[a][1]);
+const zs=i=>(D.r[i][1]-D.st.t[0])/D.st.t[6];
+const info=i=>{const r=D.r[i];return `${r[0]} · ${fmt(r[1])} ч · оценка ${r[2]}/10 · ${r[3]?'рекомендует':'не рекомендует'}`};
+const hl=b=>b<8?`${b*250+2}–${b*250+252} ч`:'свыше 2000 ч';
+const med=a=>Q(sortN(a),.5);
 
-function hist(){const H=360,y=lin(0,45,H-M.b,M.t),sw=(W-M.l-M.r)/9,bx=b=>M.l+b*sw;
+function place(L,Wd){const bx=[];return L.map(p=>{const t=Wd<520&&p.short?p.short:p.text,w=tw(t)+18,h=19;let x0=p.a=='end'?p.x-w:p.a=='start'?p.x:p.x-w/2;x0=Math.max(4,Math.min(Wd-w-4,x0));let top=p.y-12;
+ for(let k=0;k<16;k++){const c=bx.find(b=>x0<b.x+b.w+2&&x0+w+2>b.x&&top<b.y+b.h+2&&top+h+2>b.y);if(!c)break;top=p.dir==-1?c.y-h-3:c.y+c.h+3}
+ bx.push({x:x0,y:top,w,h});
+ return `<g class="pl" ${tA(p.tip||p.text)}><rect x="${x0}" y="${top}" width="${w}" height="${h}" rx="9.5" fill="${p.col||C.hi}"/><text x="${x0+w/2}" y="${top+13}" text-anchor="middle">${esc(t)}</text></g>`}).join('')}
+function grid(H,y,yt,yl,xl,vx,vl){let s='';
+ yt.forEach(t=>s+=`<line class="g" x1="${M.l}" x2="${W-M.r}" y1="${y(t)}" y2="${y(t)}"/>`+T(M.l-8,y(t)+4,t,'tk','end'));
+ vx.forEach(([p,l])=>{if(vl)s+=`<line class="g" x1="${p}" x2="${p}" y1="${M.t}" y2="${H-M.b}"/>`;if(l!==''){const hw=tw(String(l),11)/2,q=Math.min(W-2-hw,Math.max(2+hw,p));s+=T(q,H-M.b+16,l,'tk','middle')}});
+ return s+`<text class="ax" transform="rotate(-90)" x="${-(M.t+(H-M.t-M.b)/2)}" y="14" text-anchor="middle">${yl}</text>`+(xl?T(M.l+(W-M.l-M.r)/2,H-6,xl,'ax','middle'):'')}
+const setSvg=(id,h,s)=>{const e=$(id);e.setAttribute('viewBox',`0 0 ${W} ${h}`);e.setAttribute('height',h);e.innerHTML=s};
+
+function hist(){W=cw('#c1');const nr=W<520,H=nr?330:360;M=mg(W,nr?78:56,50);
+ const y=lin(0,45,H-M.b,M.t),sw=(W-M.l-M.r)/9,bx=b=>M.l+b*sw,P=[];
  const B=Array.from({length:9},()=>[]);D.r.forEach((r,i)=>B[r[1]>2000?8:Math.max(0,Math.ceil((r[1]-2)/250)-1)].push(i));HB=B;
- let s=grid(H,y,[0,15,30,45],'Количество участников, чел.','Суммарное игровое время, ч (интервалы по 250 ч)',[...Array(8)].map((_,b)=>[bx(b),b*250+2]),1)+T(bx(8.5),H-M.b+17,'&gt;2000','tk','middle');
+ const st=sw<44?2:1;
+ let s=grid(H,y,[0,15,30,45],'Количество ответов, шт.',(nr?'Игровое время, ч (шаг 250 ч)':'Суммарное игровое время, ч (интервалы по 250 ч)'),[...Array(8).keys()].filter(b=>b%st==0).map(b=>[bx(b),b*250+2]),1)+T(bx(8.5),H-M.b+16,'&gt;2000','tk','middle');
  B.forEach((a,b)=>{const c=a.length;if(!c)return;const k=a.filter(on).length,h=y(0)-y(c);
-  s+=`<g data-k="h${b}" tabindex="0" role="button" aria-label="Интервал ${hl(b)}: ${c} чел."><title>${hl(b)}: ${c} чел.</title><rect x="${bx(b)+7}" y="${y(c)}" width="${sw-14}" height="${h}" rx="6" fill="${C.lo}" opacity="${any()&&!k?.35:1}"/>`+(k?`<rect x="${bx(b)+7}" y="${y(0)-h*k/c}" width="${sw-14}" height="${h*k/c}" rx="6" fill="${C.pink}"/>`:'')+T(bx(b)+sw/2,y(c)-7,c,'dl','middle')+'</g>'});
- const mx=v=>bx(0)+(v-2)/250*sw;
- s+=`<line x1="${mx(D.st.med)}" x2="${mx(D.st.med)}" y1="${M.t}" y2="${y(0)}" stroke="${C.hi}" stroke-width="2" stroke-dasharray="5 4"/><line x1="${mx(D.st.mean)}" x2="${mx(D.st.mean)}" y1="${M.t}" y2="${y(0)}" stroke="${C.hi}" stroke-width="2" stroke-dasharray="5 4"/>`;
- return s+pill(mx(D.st.med)+8,M.t+8,'42 из 55: интервал 2–252 ч','start')+pill(mx(D.st.med)+8,M.t+34,`медиана ${D.st.med} ч`,'start')+pill(mx(D.st.mean)+8,M.t+66,`среднее ${fmt(D.st.mean)} ч`,'start','#6b5fd6')+pill(bx(9),y(10)-10,'4 игрока: больше 2000 ч','end')}
+  s+=`<g data-k="h${b}" tabindex="0" role="button" aria-label="Интервал ${hl(b)}: ${c} ответов" ${tA(`${hl(b)}: ${c} отв.`+(k?`, выбрано ${k}`:''))}><rect x="${bx(b)+5}" y="${y(c)}" width="${sw-10}" height="${h}" rx="6" fill="${C.lo}" opacity="${any()&&!k?.35:1}"/>`+(k?`<rect x="${bx(b)+5}" y="${y(0)-h*k/c}" width="${sw-10}" height="${h*k/c}" rx="6" fill="${C.pink}"/>`:'')+T(bx(b)+sw/2,y(c)-6,c,'dl','middle')+'</g>'});
+ const mx=v=>bx(0)+(v-2)/250*sw,ln=(v,c)=>`<line x1="${mx(v)}" x2="${mx(v)}" y1="8" y2="${y(0)}" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/>`;
+ s+=ln(D.st.t[1],C.hi)+ln(D.st.t[0],'#6b5fd6')+ln(FH,C.bad);
+ P.push({x:mx(D.st.t[1])+4,y:16,a:'start',text:`медиана ${D.st.t[1]} ч`,short:`мед. ${D.st.t[1]} ч`,tip:'Медиана: половина ответов – меньше 80 ч, половина – больше. Типичное значение.'});
+ P.push({x:mx(FH)+4,y:16,a:'start',text:`выбросы > ${fmt(FH)} ч: ${OUT.length}`,short:`выбросы > ${fmt(FH)}`,col:C.bad,tip:`Граница выбросов Q3 + 1,5·IQR = ${fmt(FH)} ч. Выше неё ${OUT.length} ответов.`});
+ P.push({x:mx(D.st.t[0])+4,y:16,a:'start',text:`среднее ${fmt(D.st.t[0],1)} ч`,short:`ср. ${fmt(D.st.t[0],0)} ч`,col:'#6b5fd6',tip:'Среднее завышено несколькими игроками с тысячами часов.'});
+ P.push({x:bx(1)+8,y:y(41),a:'start',text:`${B[0].length} из ${N} ответов: 2–252 ч`,short:`${B[0].length} из ${N}: 2–252 ч`,tip:'Почти все ответы лежат в первом интервале.'});
+ P.push({x:W-M.r,y:y(14),a:'end',text:`${B[8].length} ответа: больше 2000 ч`,short:`${B[8].length}: > 2000 ч`,tip:'Игроки с тысячами часов – выбросы справа.'});
+ setSvg('#c1',H,s+place(P,W))}
 
-function scat(){const H=360,y=lin(0,11,H-M.b,M.t),X=logx?lin(0,4,M.l,W-M.r):lin(0,6500,M.l,W-M.r),x=v=>X(logx?Math.log10(v):v);
- const vt=logx?[1,10,100,1000,10000]:[0,1500,3000,4500,6000];
- let s=grid(H,y,[0,2,4,6,8,10],'Оценка, баллы из 10','Суммарное игровое время, ч'+(logx?' (логарифмическая шкала)':''),vt.map(v=>[x(Math.max(v,1)),v.toLocaleString('ru')]),1);
- s+=`<line x1="${x(TH)}" x2="${x(TH)}" y1="${M.t}" y2="${y(0)}" stroke="${C.hi}" stroke-width="2" stroke-dasharray="5 4"/>`+T(x(TH)+6,y(0.5),'80 ч — медиана, граница групп','tk','start');
- [...D.r.keys()].sort((a,b)=>on(a)-on(b)).forEach(i=>{const r=D.r[i],o=any()&&!on(i);
-  s+=`<g data-k="p${i}" tabindex="0" role="button" aria-label="${esc(r[0])}: ${r[1]} ч, оценка ${r[2]}"><title>${esc(r[0])}: ${fmt(r[1])} ч, оценка ${r[2]}/10</title>`+(on(i)?`<circle cx="${x(r[1])}" cy="${y(r[2])}" r="13" fill="${C.pink}" opacity=".3"/>`:'')+`<circle cx="${x(r[1])}" cy="${y(r[2])}" r="${on(i)?7.5:6}" fill="${on(i)?C.pink:grp(i)?C.hi:C.lo}" stroke="#fff" stroke-width="1.6" opacity="${o?.25:.9}"/></g>`});
- const f=(h,r)=>D.r.findIndex(q=>q[1]==h&&q[2]==r);
- return s+pill(x(7)-4,y(10.55),'10 баллов после 7 ч','start')+pill(x(1500),y(10.55),'и 10 баллов после 1500 ч','middle')+pill(x(5413)-12,y(1)+1,'1 балл после 5413 ч','end','#c0306a')+pill(x(6000),y(9.1),'8 баллов после 6000 ч','end')}
+function scat(){
+ W=cw('#c2');
+ const narrow=W<520,H=narrow?340:360;
+ M=mg(W,24,54);
+ const x=lin(0,7000,M.l,W-M.r),y=lin(0,10.65,H-M.b,M.t);
+ const ticks=narrow?[0,2000,4000,6000]:[0,1000,2000,3000,4000,5000,6000,7000];
+ let s=grid(H,y,[0,2,4,6,8,10],'Оценка, баллы из 10',
+  narrow?'Игровое время, ч':'Суммарное игровое время, ч',
+  ticks.map(t=>[x(t),t.toLocaleString('ru')]),1);
+ const ids=[...ALL].sort((a,b)=>Number(on(a))-Number(on(b)));
+ for(const i of ids){
+  const [,hours,rating]=D.r[i],selected=on(i),dimmed=any()&&!selected;
+  const cx=x(hours),cy=y(rating),color=selected?C.pink:grp(i)?C.hi:C.lo;
+  const tooltip=info(i);
+  s+=`<g data-k="p${i}" tabindex="0" role="button" aria-pressed="${selected}" aria-label="${esc(tooltip)}" ${tA(tooltip)}>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="8" fill="transparent"/>`;
+  if(hours>FH){
+   s+=`<circle cx="${cx}" cy="${cy}" r="8.5" fill="none" stroke="${C.bad}" stroke-width="1.5" stroke-dasharray="3 2" opacity="${dimmed?.25:.8}"/>`;
+  }
+  if(selected){
+   s+=`<circle cx="${cx}" cy="${cy}" r="12" fill="${C.pink}" opacity=".28"/>`;
+  }
+  s+=`<circle cx="${cx}" cy="${cy}" r="${selected?6.5:5}" fill="${color}" stroke="#fff" stroke-width="1.3" opacity="${dimmed?.25:.95}"/></g>`;
+ }
+ setSvg('#c2',H,s);
+}
 
-function boxes(){const H=360,y=lin(0,11,H-M.b,M.t),pw=(W-M.l-M.r)/2,cx=g=>M.l+(g+.5)*pw;
- let s=grid(H,y,[0,2,4,6,8,10],'Оценка, баллы из 10','Группа по суммарному игровому времени',[[cx(0),`${GN[0]} (n = ${D.r.filter((_,i)=>!grp(i)).length})`],[cx(1),`${GN[1]} (n = ${D.r.filter((_,i)=>grp(i)).length})`]],0),O='';
- [0,1].forEach(g=>{const ids=[...D.r.keys()].filter(i=>grp(i)==g),a=ids.map(i=>D.r[i][2]).sort((p,q)=>p-q),q1=Q(a,.25),md=Q(a,.5),q3=Q(a,.75),iq=q3-q1,lo=Math.min(...a.filter(v=>v>=q1-1.5*iq)),hi=Math.max(...a.filter(v=>v<=q3+1.5*iq)),bw=112,hit=ids.some(on),col=g?C.hi:C.lo;
-  s+=`<g data-k="b${g}" tabindex="0" role="button" aria-label="${GN[g]}"><title>${GN[g]}: медиана ${md}, Q1–Q3: ${q1}–${q3}</title><rect x="${cx(g)-bw/2}" y="${y(q3)}" width="${bw}" height="${y(q1)-y(q3)}" rx="8" fill="${col}" fill-opacity="${any()&&!hit?.12:.3}" stroke="${hit?C.pink:col}" stroke-width="${hit?4:2.5}"/><path d="M${cx(g)} ${y(hi)}V${y(q3)}M${cx(g)} ${y(lo)}V${y(q1)}M${cx(g)-18} ${y(hi)}h36M${cx(g)-18} ${y(lo)}h36" stroke="${col}" stroke-width="2.5"/><line x1="${cx(g)-bw/2}" x2="${cx(g)+bw/2}" y1="${y(md)}" y2="${y(md)}" stroke="${col}" stroke-width="5"/></g>`;
-  O+=pill(cx(g)+bw/2+10,y(md)+1,`медиана ${md}`,'start')+T(cx(g)-bw/2-10,(y(q1)+y(q3))/2+4,`Q1–Q3: ${q1}–${q3}`,'tk','end');
-  ids.forEach(i=>{const r=D.r[i][2],out=r<q1-1.5*iq||r>q3+1.5*iq,px=cx(g)+(((i*37)%11)-5)*8;
-   O+=`<g data-k="p${i}" tabindex="0" role="button" aria-label="${esc(D.r[i][0])}: оценка ${r}"><title>${esc(D.r[i][0])}: ${fmt(D.r[i][1])} ч, оценка ${r}/10</title><circle cx="${px}" cy="${y(r)}" r="${on(i)?7:4.5}" fill="${on(i)?C.pink:col}" stroke="#fff" stroke-width="1.4" opacity="${any()&&!on(i)?.3:1}"/>${out?`<circle cx="${px}" cy="${y(r)}" r="10" fill="none" stroke="#c0306a" stroke-width="2" stroke-dasharray="3 2"/>`:''}</g>`;
-   if(out)O+=pill(px+16,y(r)+1,`выброс: ${r} балл после ${fmt(D.r[i][1])} ч`,'start','#c0306a')})});
- return s+O}
+function boxes(){W=cw('#c3');const nr=W<520,H=nr?340:360;M=mg(W,24,68);
+ const y=lin(0,11,H-M.b,M.t),pw=(W-M.l-M.r)/2,cx=g=>M.l+(g+.5)*pw,bw=Math.min(112,pw*.6);let s='',O='',P=[],lab='';
+ const gs=[0,1].map(g=>{const ids=ALL.filter(i=>grp(i)==g),a=sortN(ids.map(i=>D.r[i][2])),q1=Q(a,.25),md=Q(a,.5),q3=Q(a,.75),iq=q3-q1;return{ids,a,q1,md,q3,iq,lo:Math.min(...a.filter(v=>v>=q1-1.5*iq)),hi:Math.max(...a.filter(v=>v<=q3+1.5*iq))}});
+ s=grid(H,y,[0,2,4,6,8,10],'Оценка, баллы из 10',(nr?'Группа по игровому времени':'Группа по суммарному игровому времени'),[],0);
+ gs.forEach((G,g)=>{const hit=G.ids.some(on),col=g?C.hi:C.lo,{q1,md,q3,lo,hi}=G;
+  s+=`<g data-k="b${g}" tabindex="0" role="button" aria-label="${GN[g]}" ${tA(`${GN[g]}: ${G.ids.length} ответов, медиана ${md}, Q1–Q3: ${q1}–${q3}`)}><rect x="${cx(g)-bw/2}" y="${y(q3)}" width="${bw}" height="${y(q1)-y(q3)}" rx="8" fill="${col}" fill-opacity="${any()&&!hit?.12:.3}" stroke="${hit?C.pink:col}" stroke-width="${hit?4:2.5}"/><path d="M${cx(g)} ${y(hi)}V${y(q3)}M${cx(g)} ${y(lo)}V${y(q1)}M${cx(g)-16} ${y(hi)}h32M${cx(g)-16} ${y(lo)}h32" stroke="${col}" stroke-width="2.5"/><line x1="${cx(g)-bw/2}" x2="${cx(g)+bw/2}" y1="${y(md)}" y2="${y(md)}" stroke="${col}" stroke-width="5"/></g>`;
+  lab+=T(cx(g),H-M.b+16,nr?(g?'больше 80 ч':'до 80 ч'):GN[g],'tk','middle','style="font-weight:700"')+T(cx(g),H-M.b+30,`n = ${G.ids.length} · медиана ${md}`,'tk','middle')+T(cx(g),H-M.b+43,`Q1–Q3: ${q1}–${q3}`,'tk','middle');
+  G.ids.forEach(i=>{const r=D.r[i][2],out=r<q1-1.5*G.iq||r>q3+1.5*G.iq,px=cx(g)+(((i*37)%11)-5)*(bw/14);
+   O+=`<g data-k="p${i}" tabindex="0" role="button" aria-label="${esc(info(i))}" ${tA(info(i))}><circle cx="${px}" cy="${y(r)}" r="${on(i)?7:4.5}" fill="${on(i)?C.pink:col}" stroke="#fff" stroke-width="1.4" opacity="${any()&&!on(i)?.3:1}"/>${out?`<circle cx="${px}" cy="${y(r)}" r="10" fill="none" stroke="${C.bad}" stroke-width="2" stroke-dasharray="3 2"/>`:''}</g>`;
+   if(out)P.push({x:px+(px>W*.55?-16:16),y:y(r)+2,a:px>W*.55?'end':'start',text:`выброс: ${r} балл, ${fmt(D.r[i][1])} ч`,short:`выброс: ${r} б., ${fmt(D.r[i][1])} ч`,col:C.bad,tip:`Выброс по оценке внутри группы: ${info(i)}`})})});
+ setSvg('#c3',H,s+lab+O+place(P,W))}
 
-function share(){const H=360,y=lin(0,100,H-M.b,M.t),pw=(W-M.l-M.r)/2,cx=g=>M.l+(g+.5)*pw,bw=120;
- let s=grid(H,y,[0,25,50,75,100],'Доля оценок 9–10, % участников группы','Группа по суммарному игровому времени',[[cx(0),GN[0]],[cx(1),GN[1]]],0);const P=[];
- [0,1].forEach(g=>{const ids=[...D.r.keys()].filter(i=>grp(i)==g),k=ids.filter(i=>D.r[i][2]>=9).length,v=k/ids.length*100,h=ids.some(on),sk=ids.filter(on).length;P[g]=v;
-  s+=`<g data-k="b${g}" tabindex="0" role="button" aria-label="${GN[g]}: ${pc(v/100)}"><title>${GN[g]}: ${k} из ${ids.length}</title><rect x="${cx(g)-bw/2}" y="${y(100)}" width="${bw}" height="${y(0)-y(100)}" rx="14" fill="${C.hi}" fill-opacity=".1"/><rect x="${cx(g)-bw/2}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" rx="14" fill="${g?C.hi:C.lo}" opacity="${any()&&!h?.35:1}" stroke="${h?C.pink:'none'}" stroke-width="4"/>`+T(cx(g),y(v)-26,pc(v/100),'dl','middle','style="font-size:18px"')+T(cx(g),y(v)-9,`${k} из ${ids.length}`,'tk','middle')+(sk?T(cx(g),y(v)+22,`выбрано: ${sk}`,'tk','middle','style="fill:#fff"'):'')+'</g>'});
- return s+`<path d="M${cx(0)+bw/2} ${y(P[0])}H${cx(1)-bw/2}" stroke="${C.hi}" stroke-dasharray="5 4" stroke-width="2"/>`+pill((cx(0)+cx(1))/2,y(P[0])-14,`+${fmt((P[1]-P[0]).toFixed(1))} п. п.`)}
+function share(){W=cw('#c4');const nr=W<520,H=nr?340:360;M=mg(W,40,68);
+ const y=lin(0,100,H-M.b,M.t),pw=(W-M.l-M.r)/2,cx=g=>M.l+(g+.5)*pw,bw=Math.min(120,pw*.6);
+ let s=grid(H,y,[0,25,50,75,100],'Доля оценок 9–10, % группы',(nr?'Группа по игровому времени':'Группа по суммарному игровому времени'),[],0),V=[],lab='';
+ [0,1].forEach(g=>{const ids=ALL.filter(i=>grp(i)==g),k=ids.filter(i=>D.r[i][2]>=9).length,v=k/ids.length*100,h=ids.some(on),sk=ids.filter(on).length;V[g]=v;
+  s+=`<g data-k="b${g}" tabindex="0" role="button" aria-label="${GN[g]}: ${pc(v/100)}" ${tA(`${GN[g]}: ${k} из ${ids.length} поставили 9–10 (${pc(v/100)})`+(sk?`, выбрано ${sk}`:''))}><rect x="${cx(g)-bw/2}" y="${y(100)}" width="${bw}" height="${y(0)-y(100)}" rx="14" fill="${C.hi}" fill-opacity=".1"/><rect x="${cx(g)-bw/2}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" rx="14" fill="${g?C.hi:C.lo}" opacity="${any()&&!h?.35:1}" stroke="${h?C.pink:'none'}" stroke-width="4"/>`+T(cx(g),y(v)-25,pc(v/100),'dl','middle','style="font-size:17px"')+T(cx(g),y(v)-9,`${k} из ${ids.length}`,'tk','middle')+(sk?T(cx(g),y(v)+22,`выбрано: ${sk}`,'tk','middle','style="fill:#fff"'):'')+'</g>';
+  lab+=T(cx(g),H-M.b+16,nr?(g?'больше 80 ч':'до 80 ч'):GN[g],'tk','middle','style="font-weight:700"')+T(cx(g),H-M.b+30,`n = ${ids.length}`,'tk','middle')});
+ const dy=y(V[1])-y(V[0]);
+ s+=`<path d="M${cx(0)+bw/2} ${y(V[0])}H${cx(1)-bw/2}" stroke="${C.hi}" stroke-dasharray="5 4" stroke-width="2"/>`;
+ setSvg('#c4',H,s+lab+place([{x:(cx(0)+cx(1))/2,y:y(V[0])+(nr?26:30),a:'middle',text:`+${fmt((V[1]-V[0]).toFixed(1))} п. п.`,tip:'Разница долей оценок 9–10 между группами, в процентных пунктах.'}],W))}
 
-function comp(){const rows=D.cmp.map((c,i)=>({i,n:c[0],yes:c[1],t:c[2],y:c[1]/c[2],s:c[3]/c[4]})).sort((a,b)=>(b.y-b.s)-(a.y-a.s)),RH=25,top=44,ml=196,H=top+rows.length*RH+56,x=lin(0,1,ml,W-26);
- let s=`<g class="lg"><circle cx="${ml}" cy="16" r="6" fill="${C.hi}"/><text x="${ml+12}" y="20">положительные отзывы в Steam</text><circle cx="${ml+210}" cy="16" r="7" fill="${C.coin}" stroke="${C.hi}" stroke-width="1.6"/><text x="${ml+223}" y="20">«Да» в опросе (размер точки — число ответов)</text></g>`;
- [0,.25,.5,.75,1].forEach(v=>s+=`<line class="g" x1="${x(v)}" x2="${x(v)}" y1="${top-8}" y2="${H-56+6}"/>`+T(x(v),H-56+22,v*100,'tk','middle'));
- s+=T(ml+(W-26-ml)/2,H-8,'Доля, % (рекомендуют в опросе; положительные отзывы в Steam)','ax','middle');
+function comp(){W=cw('#c5');const nr=W<520,rows=D.cmp.map((c,i)=>({i,n:c[0],yes:c[1],t:c[2],y:c[1]/c[2],s:c[3]/c[4],tot:c[4]})).sort((a,b)=>(b.y-b.s)-(a.y-a.s)),RH=26,top=nr?64:44,ml=nr?Math.round(W*.4):200,H=top+rows.length*RH+60,x=lin(0,1,ml,W-22);
+ const fit=(s,mw)=>{if(tw(s,11)<=mw)return s;while(s.length>3&&tw(s+'…',11)>mw)s=s.slice(0,-1);return s+'…'};
+ const l1='положительные отзывы в Steam',w1=tw(l1,11.5)+30,o2=nr?0:w1+16;
+ let s=`<g class="lgd"><circle cx="14" cy="14" r="6" fill="${C.hi}"/><text x="26" y="18">${l1}</text><circle cx="${o2+14}" cy="${nr?36:14}" r="7" fill="${C.coin}" stroke="${C.hi}" stroke-width="1.6"/><text x="${o2+28}" y="${nr?40:18}">«Да» в опросе (размер – число ответов)</text></g>`;
+ [0,.25,.5,.75,1].forEach(v=>s+=`<line class="g" x1="${x(v)}" x2="${x(v)}" y1="${top-8}" y2="${H-60+6}"/>`+T(x(v),H-60+22,v*100,'tk','middle'));
+ s+=T(ml+(W-22-ml)/2,H-8,nr?'Доля, % от ответов':'Доля, % (рекомендуют в опросе; положительные отзывы в Steam)','ax','middle');
+ const P=[];
  rows.forEach((r,j)=>{const cy=top+j*RH+RH/2,hit=D.r.some((q,i)=>q[4]==r.i&&on(i)),dim=any()&&!hit;
-  s+=`<g data-k="c${r.i}" tabindex="0" role="button" aria-label="${esc(r.n)}: опрос ${r.yes} из ${r.t}, Steam ${pc(r.s)}" opacity="${dim?.4:1}"><title>${esc(r.n)}: «Да» ${r.yes} из ${r.t}; в Steam ${pc(r.s)}</title><rect x="4" y="${cy-RH/2+1}" width="${W-8}" height="${RH-2}" rx="10" fill="${hit?C.pink:'transparent'}" fill-opacity=".25"/>`+T(ml-10,cy+4,esc(r.n),'tk','end',hit?'style="font-weight:700"':'')+`<line x1="${x(r.y)}" x2="${x(r.s)}" y1="${cy}" y2="${cy}" stroke="${C.hi}" stroke-opacity=".4" stroke-width="3"/><circle cx="${x(r.s)}" cy="${cy}" r="5.5" fill="${C.hi}"/><circle cx="${x(r.y)}" cy="${cy}" r="${4.5+r.t*1.5}" fill="${hit?C.pink:C.coin}" stroke="${C.hi}" stroke-width="1.6"/></g>`;
-  if(/Counter|Hogwarts/.test(r.n))s+=pill((x(r.y)+x(r.s))/2,cy-9,`${r.yes} из ${r.t} рекомендуют, в Steam — ${Math.round(r.s*100)} %`)});
- $('#c5').setAttribute('viewBox',`0 0 ${W} ${H}`);return s}
+  s+=`<g data-k="c${r.i}" tabindex="0" role="button" aria-label="${esc(r.n)}" ${tA(`${r.n}: «Да» ${r.yes} из ${r.t} (${pc(r.y)}); в Steam ${pc(r.s)} из ${r.tot} отзывов`)} opacity="${dim?.4:1}"><rect x="2" y="${cy-RH/2+1}" width="${W-4}" height="${RH-2}" rx="10" fill="${hit?C.pink:'transparent'}" fill-opacity=".25"/>`+T(ml-8,cy+4,esc(fit(r.n,ml-14)),'tk','end',hit?'style="font-weight:700"':'')+`<line x1="${x(r.y)}" x2="${x(r.s)}" y1="${cy}" y2="${cy}" stroke="${C.hi}" stroke-opacity=".4" stroke-width="3"/><circle cx="${x(r.s)}" cy="${cy}" r="5.5" fill="${C.hi}"/><circle cx="${x(r.y)}" cy="${cy}" r="${4.5+r.t*1.5}" fill="${hit?C.pink:C.coin}" stroke="${C.hi}" stroke-width="1.6"/></g>`;
+  if(/Counter|Hogwarts/.test(r.n))P.push({x:(x(r.y)+x(r.s))/2,y:cy+1,a:'middle',text:`${r.yes} из ${r.t} рекомендуют, в Steam – ${Math.round(r.s*100)} %`,short:`${r.yes} из ${r.t} · Steam ${Math.round(r.s*100)} %`,tip:`${r.n}: опрос и Steam расходятся сильнее всего.`})});
+ setSvg('#c5',H,s+place(P,W))}
 
-function ins(){const a=[...sel];$('#ins .b').innerHTML=!a.length?'Нажмите на точку, столбец или строку любого графика — она подсветится на всех остальных.':`<b>${esc(selT)}</b>`+a.slice(0,3).map(i=>{const r=D.r[i];return `<span>${esc(r[0])} · ${fmt(r[1])} ч · ${r[2]}/10 · ${r[3]?'рекомендует':'не рекомендует'}</span>`}).join('')+(a.length>3?`<span>и ещё ${a.length-3}</span>`:'');$('#clr').hidden=!a.length}
-function render(){$('#c1').innerHTML=hist();$('#c2').innerHTML=scat();$('#c3').innerHTML=boxes();$('#c4').innerHTML=share();$('#c5').innerHTML=comp();ins();$('#lg').textContent='Шкала времени: '+(logx?'логарифмическая':'линейная')}
-function pick(ids,t){const same=ids.length==sel.size&&ids.every(i=>sel.has(i));sel=same?new Set():new Set(ids);selT=t;render()}
-function act(el){const k=el.dataset.k,v=+k.slice(1),ids=[...D.r.keys()];
- if(k[0]=='p')pick([v],`Игрок №${v+1}`);
- else if(k[0]=='h')pick(HB[v],`Интервал ${hl(v)}: ${HB[v].length} чел.`);
- else if(k[0]=='b')pick(ids.filter(i=>grp(i)==v),GN[v]);
- else pick(ids.filter(i=>D.r[i][4]==v),D.cmp[v][0])}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-k]');if(el)act(el)});
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&any()){sel=new Set();render()}else if((e.key=='Enter'||e.key==' ')&&e.target.dataset&&e.target.dataset.k){e.preventDefault();act(e.target)}});
-$('#clr').onclick=()=>{sel=new Set();render()};
-$('#lg').onclick=()=>{logx=!logx;render()};
-const S=D.st;$('#hud').innerHTML=[[S.n,'участников опроса'],[fmt(S.mean)+' ч','среднее время в игре'],[S.med+' ч','медиана времени'],[S.rmed+' из 10','медианная оценка'],[pc(S.rec/S.n),`рекомендуют (${S.rec} из ${S.n})`],[pc(S.pos),`положительных отзывов в Steam (${S.tot.toLocaleString('ru')})`]].map(([b,l])=>`<div><b>${b}</b><span>${l}</span></div>`).join('');
-render();
+function ins(){const a=[...sel],k=innerWidth<640?2:3;$('#ins .b').innerHTML=!a.length?'Нажмите на интерактивный график или строку таблицы, чтобы подсветить связанные ответы.':`<b>${esc(selT)}</b>`+a.slice(0,k).map(i=>`<span>${esc(info(i))}</span>`).join('')+(a.length>k?`<span>и ещё ${a.length-k}</span>`:'');$('#clr').hidden=!a.length}
+const CATS={rec:{n:'Рекомендуют игру',f:i=>D.r[i][3]?'Да':'Нет',o:['Да','Нет']},since:{n:'Как давно играют',f:i=>D.r[i][5],o:['Менее месяца','От 1 до 6 месяцев','От 6 месяцев до 1 года','От 1 до 3 лет','Более 3 лет']},freq:{n:'Как часто играли за месяц',f:i=>D.r[i][6],o:['Не играл(а) в последний месяц','Несколько раз в месяц','Примерно раз в неделю','Несколько раз в неделю','Каждый день']}};
+let cv='rec';
+function catUI(){$('#tabs').innerHTML=Object.entries(CATS).map(([k,c])=>`<button class="pill${k==cv?' on':''}" data-t="${k}">${c.n}</button>`).join('');
+ const c=CATS[cv];$('#cattb').innerHTML=`<table class="tb"><thead><tr><th>Категория</th><th ${tA('Сколько ответов в категории.')}>Ответов</th><th ${tA('Доля от всех ответов.')}>Доля</th><th ${tA('Медиана суммарного игрового времени в категории, ч.')}>Медиана времени, ч</th><th ${tA('Средняя оценка игры в категории, баллы из 10.')}>Средняя оценка, балл</th></tr></thead><tbody>`+c.o.map(o=>{const ids=ALL.filter(i=>c.f(i)==o),m=ids.length?med(ids.map(i=>D.r[i][1])):0,av=ids.length?ids.reduce((s,i)=>s+D.r[i][2],0)/ids.length:0;return `<tr data-c="${cv}|${esc(o)}" tabindex="0" class="${selT==c.n+': '+o?'on':''}" ${tA('Нажмите, чтобы подсветить эти ответы на графиках.')}><td>${esc(o)}</td><td class="n" data-l="Ответов">${ids.length}</td><td class="n" data-l="Доля">${pc(ids.length/N)}</td><td class="n" data-l="Медиана времени, ч">${fmt(m)}</td><td class="n" data-l="Средняя оценка, балл">${fmt(av,1)}</td></tr>`}).join('')+'</tbody></table>'}
+function outUI(){
+ $('#outtb').innerHTML=`<table class="tb"><thead><tr><th>Игра</th><th>Время, ч</th><th>Оценка, балл</th><th ${tA('z = (время − среднее) / стандартное отклонение. Больше 2 по модулю – необычно далеко от среднего.')}>z-оценка</th></tr></thead><tbody>`+OUT.map(i=>`<tr data-k="p${i}" tabindex="0" ${tA('Нажмите, чтобы подсветить этого игрока на графиках.')} class="${on(i)&&sel.size==1?'on':''}"><td>${esc(D.r[i][0])}</td><td class="n" data-l="Время, ч">${fmt(D.r[i][1])}</td><td class="n" data-l="Оценка, балл">${D.r[i][2]}</td><td class="n" data-l="z-оценка">${fmt(zs(i),2)}</td></tr>`).join('')+'</tbody></table>'}
+function statUI(){const t=D.st.t,r=D.st.r,qa=r[7],qb=r[8],ir=qb-qa,L=[['Среднее','Сумма значений, делённая на их число.',0],['Медиана','Значение посередине: половина ответов меньше, половина больше.',1],['Мода','Самое частое значение.',2],['Минимум','Наименьшее значение.',3],['Максимум','Наибольшее значение.',4],['Размах','Максимум минус минимум.',5],['Стандартное отклонение','Типичное отклонение от среднего. Чем больше, тем сильнее разброс.',6],['Первый квартиль, Q1','Ниже него 25 % значений.',7],['Третий квартиль, Q3','Ниже него 75 % значений.',8],['Межквартильный размах, IQR','Q3 − Q1: ширина центральных 50 % значений.',9]];
+ $('#sttb').innerHTML=`<table class="tb"><thead><tr><th>Показатель</th><th>Время, ч</th><th>Оценка, балл</th></tr></thead><tbody>`+L.map(([n,d,k])=>`<tr ${tA(d)}><td>${n}</td><td class="n" data-l="Время, ч">${fmt(+(+t[k]).toFixed(1))}</td><td class="n" data-l="Оценка, балл">${fmt(+(+r[k]).toFixed(2))}</td></tr>`).join('')+`<tr ${tA('Границы по правилу 1,5·IQR: Q1 − 1,5·IQR и Q3 + 1,5·IQR.')}><td>Границы выбросов</td><td class="n" data-l="Время, ч">${fmt(FL)} … ${fmt(FH)}</td><td class="n" data-l="Оценка, балл">${fmt(qa-1.5*ir)} … ${fmt(qb+1.5*ir)}</td></tr><tr><td>Выбросов</td><td class="n" data-l="Время, ч">${OUT.length}</td><td class="n" data-l="Оценка, балл">0</td></tr></tbody></table>`;
+}
+let pending=0;
+function render(){hist();scat();boxes();share();comp();ins();catUI();outUI()}
+function pick(ids,t){const same=ids.length==sel.size&&ids.every(i=>sel.has(i));sel=same?new Set():new Set(ids);selT=same?'':t;render()}
+function act(el){const k=el.dataset.k,v=+k.slice(1);
+ if(k[0]=='p')pick([v],`Ответ №${v+1}`);
+ else if(k[0]=='h')pick(HB[v],`Интервал ${hl(v)}`);
+ else if(k[0]=='b')pick(ALL.filter(i=>grp(i)==v),GN[v]);
+ else pick(ALL.filter(i=>D.r[i][4]==v),D.cmp[v][0])}
+document.addEventListener('click',e=>{const tb=e.target.closest('[data-t]');if(tb){cv=tb.dataset.t;catUI();return}
+ const ct=e.target.closest('[data-c]');if(ct){const [k,o]=ct.dataset.c.split('|');pick(ALL.filter(i=>CATS[k].f(i)==o),CATS[k].n+': '+o);return}
+ const el=e.target.closest('[data-k]');if(el)act(el)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&any()){sel=new Set();selT='';render()}else if((e.key=='Enter'||e.key==' ')&&e.target.dataset&&(e.target.dataset.k||e.target.dataset.c)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('#clr').onclick=()=>{sel=new Set();selT='';render()};
+$('#outall').onclick=()=>pick(OUT,`Выбросы по времени (> ${fmt(FH)} ч)`);
+const tip=$('#tip');let tt=0;
+const hideTip=()=>{tip.style.display='none'};
+function showTip(el){const t=el.getAttribute('data-tip');if(!t)return hideTip();tip.textContent=t;tip.style.display='block';const r=el.getBoundingClientRect(),b=tip.getBoundingClientRect();let x=Math.max(8,Math.min(innerWidth-b.width-8,r.left+r.width/2-b.width/2)),y=r.bottom+8;if(y+b.height>innerHeight-8)y=Math.max(8,r.top-b.height-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');el?showTip(el):hideTip()});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');el?showTip(el):hideTip()});
+document.addEventListener('focusout',hideTip);document.addEventListener('scroll',hideTip,{passive:true});
+document.addEventListener('touchstart',e=>{const el=e.target.closest('[data-tip]');if(el){showTip(el);clearTimeout(tt);tt=setTimeout(hideTip,3500)}},{passive:true});
+const S=D.st;$('#hud').innerHTML=[[N,'ответов на опрос в расчётах','Сколько ответов вошло в расчёты.'],[fmt(S.t[0],1)+' ч','среднее время в игре','Среднее завышено игроками с тысячами часов.'],[S.t[1]+' ч','медиана времени','Типичное время: половина ответов меньше.'],[S.r[1]+' из 10','медианная оценка','Половина оценок ниже, половина выше.'],[pc(S.rec/N),`рекомендуют (${S.rec} из ${N})`,'Доля ответов «Да» на вопрос, порекомендуют ли игру другу.'],[pc(S.pos),`положительных отзывов в Steam (${S.tot.toLocaleString('ru')})`,'Из датасета Kaggle «100 Million+ Steam Reviews».']].map(([b,l,t])=>`<div ${tA(t)}><b>${b}</b><span>${l}</span></div>`).join('');
+statUI();render();
+let lw=document.body.clientWidth,rz;
+new ResizeObserver(()=>{const w=document.body.clientWidth;if(w===lw)return;lw=w;cancelAnimationFrame(rz);rz=requestAnimationFrame(render)}).observe(document.body);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
 </script>
 </body>
 </html>
